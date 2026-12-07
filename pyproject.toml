@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "agentshield-defense"
-version = "0.2.2"
+version = "0.2.3"
 description = "Enterprise Zero-Leak Secret Defense & Sandbox for Autonomous AI Agents (LangGraph, CrewAI, AutoGen, LlamaIndex)"
 readme = "README.md"
 authors = [
