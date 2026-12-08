@@ -10,9 +10,11 @@
 
 > Enterprise-grade Zero-Leak Secret Defense & Sandbox for Autonomous AI Agents built with LangGraph, CrewAI, AutoGen, LlamaIndex, and Smolagents.
 
-[Documentation](https://ritualdev.in/docs) • [Web Portal](https://ritualdev.in) • [Trust Center](https://ritualdev.in/trust) • [Issues](https://github.com/RitualDev-Lab/agentshield-python/issues)
+[Documentation](https://ritualdev.in/docs) • [Web Portal](https://ritualdev.in) • [Trust Center](https://ritualdev.in/trust) • [Canonical Repo](https://github.com/RitualDev-Lab/AgentShield) • [Issues](https://github.com/RitualDev-Lab/AgentShield/issues)
 
 </div>
+
+> **Canonical Source Notice:** The canonical PyPI package `agentshield-defense` is built and published exclusively from [`RitualDev-Lab/AgentShield`](https://github.com/RitualDev-Lab/AgentShield/tree/main/sdks/python). This repository is a verification mirror (`agentshield-defense-mirror`) and does not publish independently to PyPI.
 
 ### Zero-Friction 30-Second Quickstart
 
