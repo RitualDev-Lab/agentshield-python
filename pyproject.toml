@@ -3,9 +3,9 @@ requires = ["setuptools>=61.0", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "agentshield-defense"
+name = "agentshield-defense-mirror"
 version = "0.2.4"
-description = "Zero-leak secret scanner, surrogate redactor & sandbox SDK for AI agents (LangGraph, CrewAI, AutoGen)."
+description = "Mirror repository meta-package for agentshield-defense (canonical source lives in RitualDev-Lab/AgentShield)."
 readme = "README.md"
 authors = [
     { name = "RitualDev Studio", email = "developer@ritualdev.in" },
@@ -44,7 +44,9 @@ classifiers = [
     "Typing :: Typed"
 ]
 requires-python = ">=3.10"
-dependencies = []
+dependencies = [
+    "agentshield-defense>=0.2.4",
+]
 
 [project.optional-dependencies]
 dev = [
@@ -66,15 +68,16 @@ llamaindex = [
     "llama-index-core>=0.11.0"
 ]
 all = [
-    "agentshield-defense[langchain,crewai,autogen,llamaindex]"
+    "agentshield-defense-mirror[langchain,crewai,autogen,llamaindex]"
 ]
 
 [project.urls]
 Homepage = "https://ritualdev.in/agentshield"
 Documentation = "https://ritualdev.in/docs"
 TrustCenter = "https://ritualdev.in/trust"
-Repository = "https://github.com/RitualDev-Lab/agentshield-python"
-Issues = "https://github.com/RitualDev-Lab/agentshield-python/issues"
+Repository = "https://github.com/RitualDev-Lab/AgentShield"
+Issues = "https://github.com/RitualDev-Lab/AgentShield/issues"
+Mirror = "https://github.com/RitualDev-Lab/agentshield-python"
 Playground = "https://ritualdev.in/playground"
 
 [tool.setuptools.packages.find]

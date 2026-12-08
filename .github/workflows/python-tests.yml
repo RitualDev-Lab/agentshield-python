@@ -25,6 +25,9 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
 
+      - name: Verify non-canonical ownership guard
+        run: python scripts/verify_non_canonical_guard.py
+
       - name: Run Test Suite
         env:
           PYTHONPATH: src

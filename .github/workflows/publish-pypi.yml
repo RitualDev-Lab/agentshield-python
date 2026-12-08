@@ -1,16 +1,13 @@
-name: Publish to PyPI
+name: Verify Non-Canonical Mirror Packaging
 
 on:
-  push:
-    tags:
-      - 'v*'
   workflow_dispatch:
 
 permissions: read-all
 
 jobs:
-  build:
-    name: Build distribution 📦
+  verify-mirror:
+    name: Verify Mirror Packaging (Canonical Publishes Live in RitualDev-Lab/AgentShield)
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -23,96 +20,11 @@ jobs:
         with:
           python-version: '3.12'
 
+      - name: Verify non-canonical mirror ownership guard
+        run: python3 scripts/verify_non_canonical_guard.py
+
       - name: Install pypa/build (hash-pinned)
         run: python3 -m pip install --require-hashes -r requirements-build.txt
 
-      - name: Build a binary wheel and a source tarball
-        run: |
-          python3 -m build
-          mkdir -p sbom
-
-      - name: Generate CycloneDX SBOM
-        uses: anchore/sbom-action@dfcb83b97731532d72be422cbc51ee64adb6fd56 # v0.24.4
-        with:
-          path: ./
-          format: 'cyclonedx-json'
-          output-file: 'sbom/agentshield-python-cyclonedx.sbom.json'
-          artifact-name: 'agentshield-python-cyclonedx.sbom.json'
-          upload-artifact: true
-          upload-release-assets: false
-
-      - name: Generate SPDX SBOM
-        uses: anchore/sbom-action@dfcb83b97731532d72be422cbc51ee64adb6fd56 # v0.24.4
-        with:
-          path: ./
-          format: 'spdx-json'
-          output-file: 'sbom/agentshield-python-spdx.sbom.json'
-          artifact-name: 'agentshield-python-spdx.sbom.json'
-          upload-artifact: true
-          upload-release-assets: false
-
-      - name: Store the distribution packages
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.0
-        with:
-          name: python-package-distributions
-          path: dist/
-
-  publish-to-pypi:
-    name: Publish Python 🐍 distribution 📦 to PyPI
-    needs:
-      - build
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      id-token: write
-
-    steps:
-      - name: Download all the dists
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.0
-        with:
-          name: python-package-distributions
-          path: dist/
-
-      - name: Publish distribution 📦 to PyPI
-        uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.12.4
-        with:
-          password: ${{ secrets.PYPI_API_TOKEN }}
-          skip-existing: true
-
-  create-release:
-    name: Create GitHub Release with SBOM Artifacts
-    needs:
-      - publish-to-pypi
-    if: startsWith(github.ref, 'refs/tags/v')
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-
-      - name: Download all the dists
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.0
-        with:
-          name: python-package-distributions
-          path: dist/
-
-      - name: Download CycloneDX SBOM
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.0
-        with:
-          name: agentshield-python-cyclonedx.sbom.json
-          path: dist/
-
-      - name: Download SPDX SBOM
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.0
-        with:
-          name: agentshield-python-spdx.sbom.json
-          path: dist/
-
-      - name: Create GitHub Release
-        uses: softprops/action-gh-release@c95fe1489396fe8a9eb87c0abf8aa5b2ef267fda # v2.2.1
-        with:
-          generate_release_notes: true
-          files: |
-            dist/*
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Build mirror sdist and wheel without publishing
+        run: python3 -m build
