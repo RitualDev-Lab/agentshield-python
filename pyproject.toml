@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "agentshield-defense"
-version = "0.2.3"
+version = "0.2.4"
 description = "Zero-leak secret scanner, surrogate redactor & sandbox SDK for AI agents (LangGraph, CrewAI, AutoGen)."
 readme = "README.md"
 authors = [
