@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "agentshield-defense"
 version = "0.2.3"
-description = "Enterprise Zero-Leak Secret Defense & Sandbox for Autonomous AI Agents (LangGraph, CrewAI, AutoGen, LlamaIndex)"
+description = "Zero-leak secret scanner, surrogate redactor & sandbox SDK for AI agents (LangGraph, CrewAI, AutoGen)."
 readme = "README.md"
 authors = [
     { name = "RitualDev Studio", email = "developer@ritualdev.in" },
@@ -18,14 +18,21 @@ keywords = [
     "zero-leak",
     "sandboxing",
     "langchain",
+    "langgraph",
     "crewai",
+    "autogen",
+    "llamaindex",
     "secret-redaction",
+    "secret-scanning",
+    "dlp",
+    "mcp",
     "llm-guardrails"
 ]
 classifiers = [
     "Development Status :: 4 - Beta",
     "Intended Audience :: Developers",
     "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
@@ -33,6 +40,7 @@ classifiers = [
     "Programming Language :: Python :: 3.13",
     "Topic :: Security",
     "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Software Development :: Libraries :: Python Modules",
     "Typing :: Typed"
 ]
 requires-python = ">=3.10"
@@ -66,6 +74,7 @@ Homepage = "https://ritualdev.in/agentshield"
 Documentation = "https://ritualdev.in/docs"
 TrustCenter = "https://ritualdev.in/trust"
 Repository = "https://github.com/RitualDev-Lab/agentshield-python"
+Issues = "https://github.com/RitualDev-Lab/agentshield-python/issues"
 Playground = "https://ritualdev.in/playground"
 
 [tool.setuptools.packages.find]
