@@ -150,6 +150,25 @@ clean_message = guard.filter_message(incoming_message)
 
 ---
 
+## ⚙️ Configuration
+
+Configure air-gapped local enforcement or surrogate prefix behavior via environment variables:
+
+```bash
+export AGENTSHIELD_AIR_GAPPED=1
+export AGENTSHIELD_MODE=strict
+```
+
+## ⚖️ Comparison with Alternatives
+
+| Capability | `agentshield-defense` | Regex-Only Scrubbers | Secondary LLM Judges |
+| :--- | :---: | :---: | :---: |
+| **Reversible surrogate token rehydration** | ✅ Round-trip | ❌ Lossy redaction | ❌ None |
+| **Shannon entropy + 50+ provider signatures** | ✅ `<0.1ms` local | ⚠️ Pattern-only | ❌ `200ms+` API call |
+| **LangGraph / CrewAI / AutoGen hooks** | ✅ Native decorators | ❌ Manual wiring | ⚠️ Extra prompt chain |
+
+---
+
 ## 🔒 Security & Compliance
 
 - **Zero Cloud Exfiltration**: Runs 100% locally with `AGENTSHIELD_AIR_GAPPED=1`.
