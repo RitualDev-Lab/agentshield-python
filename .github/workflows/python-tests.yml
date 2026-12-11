@@ -35,3 +35,25 @@ jobs:
           python tests/test_redactor.py
           python tests/test_sandbox.py
           python tests/test_decorators.py
+
+  framework-smoke:
+    name: Framework matrix (${{ matrix.extra }}, Python 3.12)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        extra: [langchain, llamaindex]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.0.0
+        with:
+          python-version: "3.12"
+      - name: Install the ${{ matrix.extra }} extra and import the SDK
+        env:
+          PYTHONPATH: src
+        run: |
+          python -m pip install --upgrade pip
+          pip install ".[${{ matrix.extra }}]"
+          python -c "import agentshield; print('agentshield import OK')"
